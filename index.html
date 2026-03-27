@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pramisha Devkota | Full Stack Developer Portfolio</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #5a67d8;
+            --primary-dark: #4c51bf;
+            --secondary: #ed64a6;
+            --dark: #1a202c;
+            --light: #f7fafc;
+            --accent: #48bb78;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            scroll-behavior: smooth;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark);
+            margin: 0 0.2rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            background: rgba(90, 103, 216, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" fill-opacity="0.3" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(135deg, #fff, #e0e0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero .lead {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .btn-custom {
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary-custom {
+            background: white;
+            color: var(--primary);
+            border: none;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            background: white;
+        }
+        
+        .btn-outline-custom {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+        
+        .btn-outline-custom:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: white;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+        
+        .card-module {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-module:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .card-module h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .card-module p {
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        .tech-badge {
+            display: inline-block;
+            background: var(--light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+            color: var(--primary);
+        }
+        
+        /* Skills Section */
+        .skills-section {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .skills-section h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 10px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: #a0aec0;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--primary);
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .skills-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Portfolio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="playground.html">JS Playground</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-content">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="hero-badge">
+                    <i class="fas fa-briefcase me-2"></i> Open to Opportunities | Junior Developer
+                </div>
+                <h1>Hello, I'm <span>Pramisha Devkota</span></h1>
+                <p class="lead">Aspiring Full Stack Developer with strong foundation in modern web technologies. Passionate about building responsive, user-friendly applications and solving real-world problems through code.</p>
+                <div>
+                    <a href="fullstack.html" class="btn btn-custom btn-primary-custom">
+                        <i class="fas fa-rocket me-2"></i>View Portfolio
+                    </a>
+                    <button class="btn btn-custom btn-outline-custom" data-bs-toggle="modal" data-bs-target="#aboutMeModal">
+                        <i class="fas fa-user-tie me-2"></i>Candidate Profile
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">Technologies</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Projects Completed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Commitment</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="bg-white bg-opacity-10 rounded-4 p-4 backdrop-blur">
+                    <i class="fas fa-laptop-code fa-5x mb-3" style="color: white;"></i>
+                    <h3 class="text-white">Full Stack Developer</h3>
+                    <p class="text-white-50">Available for Junior Developer Roles</p>
+                    <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
+                        <span class="badge bg-light text-dark">HTML5</span>
+                        <span class="badge bg-light text-dark">CSS3</span>
+                        <span class="badge bg-light text-dark">JavaScript</span>
+                        <span class="badge bg-light text-dark">Bootstrap</span>
+                        <span class="badge bg-light text-dark">Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modules Section -->
+<div class="container py-5">
+    <h2 class="section-title">Portfolio Modules</h2>
+    <p class="text-center text-white mb-5">Comprehensive understanding of modern web technologies through practical demonstrations</p>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card-module">
+                <div class="card-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>Full Stack Development</h3>
+                <p>Understanding the complete web development ecosystem - from frontend interfaces to backend servers and database management.</p>
+                <div>
+                    <span class="tech-badge">Frontend</span>
+                    <span class="tech-badge">Backend</span>
+                    <span class="tech-badge">Database</span>
+                </div>
+                <a href="fullstack.html" class="btn btn-link text-primary mt-3 p-0">Learn More →</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card-module">
+                <div class="card-icon">
+                    <i class="fab fa-html5"></i>
+                </div>
+                <h3>HTML5 Fundamentals</h3>
+                <p>Semantic markup, accessibility features, form validation, and modern HTML5 capabilities for structured web content.</p>
+                <div>
+                    <span class="tech-badge">Semantic HTML</span>
+                    <span class="tech-badge">Accessibility</span>
+                    <span class="tech-badge">Forms</span>
+                </div>
+                <a href="html.html" class="btn btn-link text-primary mt-3 p-0">Learn More →</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card-module">
+                <div class="card-icon">
+                    <i class="fab fa-css3-alt"></i>
+                </div>
+                <h3>CSS3 & Styling</h3>
+                <p>Advanced styling techniques including animations, Grid layout, Flexbox, and responsive design principles.</p>
+                <div>
+                    <span class="tech-badge">Animations</span>
+                    <span class="tech-badge">CSS Grid</span>
+                    <span class="tech-badge">Responsive</span>
+                </div>
+                <a href="css.html" class="btn btn-link text-primary mt-3 p-0">Learn More →</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card-module">
+                <div class="card-icon">
+                    <i class="fab fa-bootstrap"></i>
+                </div>
+                <h3>Bootstrap Framework</h3>
+                <p>Rapid UI development with Bootstrap's responsive grid system, pre-built components, and utility classes.</p>
+                <div>
+                    <span class="tech-badge">Grid System</span>
+                    <span class="tech-badge">Components</span>
+                    <span class="tech-badge">Utilities</span>
+                </div>
+                <a href="bootstrap.html" class="btn btn-link text-primary mt-3 p-0">Learn More →</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card-module">
+                <div class="card-icon">
+                    <i class="fab fa-js"></i>
+                </div>
+                <h3>JavaScript Fundamentals</h3>
+                <p>Interactive web applications with DOM manipulation, event handling, ES6+ features, and API integration.</p>
+                <div>
+                    <span class="tech-badge">ES6+</span>
+                    <span class="tech-badge">DOM</span>
+                    <span class="tech-badge">API</span>
+                </div>
+                <a href="javascript.html" class="btn btn-link text-primary mt-3 p-0">Learn More →</a>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card-module">
+                <div class="card-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>JavaScript Playground</h3>
+                <p>Hands-on experimentation with console methods, array operations, timers, and live code execution.</p>
+                <div>
+                    <span class="tech-badge">Console</span>
+                    <span class="tech-badge">Arrays</span>
+                    <span class="tech-badge">Live Editor</span>
+                </div>
+                <a href="playground.html" class="btn btn-link text-primary mt-3 p-0">Learn More →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Skills & Professional Section -->
+<div class="container py-4">
+    <div class="skills-section">
+        <div class="row">
+            <div class="col-lg-6">
+                <h3><i class="fas fa-code me-2" style="color: var(--primary);"></i>Technical Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-name">HTML5 & Semantic Markup</div>
+                    <div class="progress"><div class="progress-bar" style="width: 90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">CSS3 & Responsive Design</div>
+                    <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">JavaScript & ES6+</div>
+                    <div class="progress"><div class="progress-bar" style="width: 80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Bootstrap 5</div>
+                    <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Git & Version Control</div>
+                    <div class="progress"><div class="progress-bar" style="width: 75%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">Responsive Web Design</div>
+                    <div class="progress"><div class="progress-bar" style="width: 88%"></div></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h3><i class="fas fa-briefcase me-2" style="color: var(--primary);"></i>Professional Background</h3>
+                <div class="mb-4">
+                    <h5>University of Sunderland</h5>
+                    <p class="text-muted">BSc Compute System Engineering (Expected Graduation: 2026)</p>
+                    <p><strong>Focus Area:</strong> Full Stack Web Development</p>
+                    <p><strong>Student ID:</strong> 240709084</p>
+                </div>
+                <h3><i class="fas fa-rocket me-2" style="color: var(--primary);"></i>Career Goals</h3>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Secure a junior developer position in a dynamic tech company</li>
+                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Contribute to real-world projects using modern web technologies</li>
+                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Continuously learn and grow in the field of software development</li>
+                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Build scalable, user-centric applications that solve meaningful problems</li>
+                </ul>
+                <div class="alert alert-primary mt-3">
+                    <i class="fas fa-envelope me-2"></i> <strong>Open to opportunities:</strong> pramisha.devkota@uos.ac.uk
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Candidate Profile Modal - Professional Version -->
+<div class="modal fade" id="aboutMeModal" tabindex="-1" aria-labelledby="aboutMeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                <h5 class="modal-title" id="aboutMeModalLabel">
+                    <i class="fas fa-user-tie me-2"></i>Candidate Profile
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <div class="bg-light rounded-circle d-inline-flex p-4 mb-3" style="width: 120px; height: 120px;">
+                            <i class="fas fa-user-graduate fa-4x m-auto" style="color: #667eea;"></i>
+                        </div>
+                        <h4>Pramisha Devkota</h4>
+                        <p class="text-muted">Full Stack Developer (Trainee)</p>
+                        <div class="d-flex justify-content-center gap-2 mb-3 flex-wrap">
+                            <span class="badge bg-primary">HTML5</span>
+                            <span class="badge bg-primary">CSS3</span>
+                            <span class="badge bg-primary">JavaScript</span>
+                            <span class="badge bg-primary">Bootstrap</span>
+                        </div>
+                        <hr>
+                        <p><small><i class="fas fa-map-marker-alt me-1"></i> United Kingdom</small></p>
+                        <p><small><i class="fas fa-clock me-1"></i> Available: Immediate</small></p>
+                    </div>
+                    <div class="col-md-8">
+                        <h5><i class="fas fa-user-circle me-2"></i>Professional Summary</h5>
+                        <p>Aspiring Full Stack Developer with strong foundation in modern web technologies including HTML5, CSS3, JavaScript, and Bootstrap. Currently pursuing Compute System Engineering with focus on full stack development. Passionate about building responsive, user-friendly web applications and solving real-world problems through code.</p>
+                        
+                        <hr>
+                        
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <h6><i class="fas fa-id-card me-2"></i>Contact Information</h6>
+                                <p class="mb-1"><small><i class="fas fa-envelope me-2"></i> pramisha.devkota@uos.ac.uk</small></p>
+                                <p class="mb-1"><small><i class="fas fa-university me-2"></i> University of Sunderland</small></p>
+                                <p class="mb-1"><small><i class="fas fa-calendar-alt me-2"></i> Available: Immediate</small></p>
+                            </div>
+                            <div class="col-sm-6">
+                                <h6><i class="fas fa-code me-2"></i>Key Skills</h6>
+                                <ul class="small">
+                                    <li>Frontend: HTML5, CSS3, JavaScript, Bootstrap</li>
+                                    <li>Responsive & Mobile-First Design</li>
+                                    <li>Version Control (Git)</li>
+                                    <li>Problem Solving & Debugging</li>
+                                    <li>Cross-Browser Compatibility</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-success mt-3 mb-0 small">
+                            <i class="fas fa-briefcase me-2"></i> <strong>Looking for:</strong> Junior Full Stack Developer | Frontend Developer | Graduate Developer positions
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="text-white">Pramisha Devkota</h5>
+                <p>Full Stack Development Portfolio demonstrating comprehensive understanding of modern web technologies and best practices.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="text-white">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="fullstack.html">Full Stack Development</a></li>
+                    <li><a href="html.html">HTML Fundamentals</a></li>
+                    <li><a href="css.html">CSS Styling</a></li>
+                    <li><a href="bootstrap.html">Bootstrap Framework</a></li>
+                    <li><a href="javascript.html">JavaScript Features</a></li>
+                    <li><a href="playground.html">JS Playground</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="text-white">Contact Information</h5>
+                <p><i class="fas fa-envelope me-2"></i> pramisha.devkota@uos.ac.uk</p>
+                <p><i class="fas fa-university me-2"></i> University of Sunderland</p>
+                <p><i class="fas fa-globe me-2"></i> sunderland.ac.uk</p>
+                <p><i class="fas fa-calendar-alt me-2"></i> Available: Immediate</p>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center">
+            <p class="mb-0">Created by Pramisha Devkota</p>
+            <p class="mb-0">© 2026 Full Stack Development Portfolio</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Playground | Pramisha Devkota</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        #colorBox { transition: all 0.3s ease; cursor: pointer; }
+        #codeEditor { font-family: 'Courier New', monospace; font-size: 14px; background: #1a202c; color: #e2e8f0; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Portfolio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link active" href="playground.html">JS Playground</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="section-card">
+        <h2 class="section-title">JavaScript Playground</h2>
+        <p class="section-subtitle">Explore, experiment, and test JavaScript concepts in real-time</p>
+        
+        <!-- THEORY SECTION -->
+        <div class="theory-section mb-5">
+            <p>The <strong>JavaScript Playground</strong> is designed to help you experiment with JavaScript concepts in real-time. Each section demonstrates different JavaScript features that are essential for modern web development.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <div class="text-center p-3 bg-light rounded">
+                        <i class="fas fa-terminal fa-2x text-primary mb-2"></i>
+                        <h6>Console Methods</h6>
+                        <small>log(), table(), warn(), error()</small>
+                        <p class="mt-1 small">Debugging and logging tools</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center p-3 bg-light rounded">
+                        <i class="fas fa-chart-simple fa-2x text-success mb-2"></i>
+                        <h6>Array Methods</h6>
+                        <small>map(), filter(), reduce(), sort()</small>
+                        <p class="mt-1 small">Functional programming in JS</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center p-3 bg-light rounded">
+                        <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                        <h6>Timers</h6>
+                        <small>setInterval(), setTimeout()</small>
+                        <p class="mt-1 small">Asynchronous timing functions</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="text-center p-3 bg-light rounded">
+                        <i class="fas fa-palette fa-2x text-danger mb-2"></i>
+                        <h6>DOM Manipulation</h6>
+                        <small>style, textContent, classList</small>
+                        <p class="mt-1 small">Dynamic page updates</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-3 p-3 bg-primary bg-opacity-10 rounded">
+                <h5><i class="fas fa-lightbulb me-2"></i>How to Use This Playground:</h5>
+                <ol>
+                    <li><strong>Console Playground</strong> - Click buttons to see different console outputs (open F12 Developer Tools)</li>
+                    <li><strong>Array Methods</strong> - See how map, filter, reduce, sort transform data arrays</li>
+                    <li><strong>Timer Demo</strong> - Start/stop a counter using setInterval and clearInterval</li>
+                    <li><strong>DOM Manipulation</strong> - Change colors, text, borders dynamically using JavaScript</li>
+                    <li><strong>Live Code Editor</strong> - Write and execute your own JavaScript code safely</li>
+                </ol>
+                <p class="mt-2 mb-0 small">This playground demonstrates practical JavaScript skills required for interactive web applications.</p>
+            </div>
+        </div>
+        
+        <!-- PRACTICAL DEMONSTRATIONS -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h4><i class="fas fa-terminal me-2"></i>Console Playground</h4>
+                <div class="bg-dark text-light p-3 rounded-3 mb-3"><small>Open your browser's Developer Console (F12) to see JavaScript output!</small></div>
+                <div class="d-flex gap-2 flex-wrap mb-3">
+                    <button id="consoleLogBtn" class="btn btn-dark"><i class="fas fa-print me-1"></i>Log Message</button>
+                    <button id="consoleTableBtn" class="btn btn-secondary"><i class="fas fa-table me-1"></i>Log Data Table</button>
+                    <button id="consoleWarnBtn" class="btn btn-warning"><i class="fas fa-exclamation-triangle me-1"></i>Warning</button>
+                    <button id="consoleErrorBtn" class="btn btn-danger"><i class="fas fa-bug me-1"></i>Error</button>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <h4><i class="fas fa-chart-simple me-2"></i>Array Methods Demo</h4>
+                <div class="bg-light p-3 rounded-3">
+                    <p><strong>Sample Data:</strong> [5, 12, 8, 21, 3, 15, 7]</p>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button id="mapDemoBtn" class="btn btn-sm btn-primary">Map (×2)</button>
+                        <button id="filterDemoBtn" class="btn btn-sm btn-success">Filter (>10)</button>
+                        <button id="reduceDemoBtn" class="btn btn-sm btn-info">Reduce (Sum)</button>
+                        <button id="sortDemoBtn" class="btn btn-sm btn-secondary">Sort</button>
+                        <button id="resetArrayBtn" class="btn btn-sm btn-outline-dark">Reset</button>
+                    </div>
+                    <div id="arrayResult" class="mt-3 p-2 bg-white border rounded">[5, 12, 8, 21, 3, 15, 7]</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h4><i class="fas fa-clock me-2"></i>Timer & Interval Demo</h4>
+                <div class="bg-light p-3 rounded-3">
+                    <div id="timerDisplay" class="display-6 text-center mb-3" style="font-size: 3rem; font-weight: bold;">0</div>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button id="startTimerBtn" class="btn btn-success">Start Counter</button>
+                        <button id="stopTimerBtn" class="btn btn-danger">Stop</button>
+                        <button id="resetTimerBtn" class="btn btn-secondary">Reset</button>
+                    </div>
+                    <p class="mt-2 text-muted small"><i class="fas fa-info-circle me-1"></i>setInterval() demonstration - increments every second</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <h4><i class="fas fa-palette me-2"></i>DOM Manipulation</h4>
+                <div class="bg-light p-3 rounded-3">
+                    <div id="colorBox" class="p-4 mb-3 rounded text-center text-white" style="background: #5a67d8;">Click buttons to change me!</div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button id="changeColorBtn" class="btn btn-primary">Random Color</button>
+                        <button id="changeTextBtn" class="btn btn-secondary">Change Text</button>
+                        <button id="addBorderBtn" class="btn btn-info">Toggle Border</button>
+                        <button id="resetBoxBtn" class="btn btn-outline-dark">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-12 mb-4">
+                <h4><i class="fas fa-code me-2"></i>Live Code Editor</h4>
+                <div class="bg-light p-3 rounded-3">
+                    <p>Write JavaScript code and click "Run" to execute:</p>
+                    <textarea id="codeEditor" rows="6" class="form-control font-monospace mb-2">// Write your JavaScript code here
+console.log("Hello from playground!");
+alert("Code executed successfully!");
+
+// Try modifying the page
+document.getElementById("codeOutput").innerHTML = "✅ Code ran successfully!";</textarea>
+                    <button id="runCodeBtn" class="btn btn-primary"><i class="fas fa-play me-1"></i>Run Code</button>
+                    <button id="clearOutputBtn" class="btn btn-secondary ms-2"><i class="fas fa-eraser me-1"></i>Clear Output</button>
+                    <div id="codeOutput" class="mt-3 p-3 bg-white border rounded" style="min-height: 80px;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-success mt-3"><strong><i class="fas fa-lightbulb me-2"></i>JavaScript Concepts Covered:</strong> Console methods, Array methods (map/filter/reduce), setInterval/setTimeout, DOM manipulation, event listeners, and dynamic code execution.</div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination-custom">
+        <a href="javascript.html" class="page-btn">Prev</a>
+        <a href="index.html" class="page-btn">1</a>
+        <a href="fullstack.html" class="page-btn">2</a>
+        <a href="html.html" class="page-btn">3</a>
+        <a href="css.html" class="page-btn">4</a>
+        <a href="bootstrap.html" class="page-btn">5</a>
+        <a href="javascript.html" class="page-btn">6</a>
+        <a href="playground.html" class="page-btn active">7</a>
+        
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4"><h5 class="text-white">Pramisha Devkota</h5><p>Full Stack Development Portfolio</p></div>
+            <div class="col-md-4 mb-4"><h5 class="text-white">Quick Links</h5><ul class="list-unstyled"><li><a href="fullstack.html">Full Stack Development</a></li><li><a href="html.html">HTML Fundamentals</a></li><li><a href="css.html">CSS Styling</a></li><li><a href="bootstrap.html">Bootstrap Framework</a></li><li><a href="javascript.html">JavaScript Features</a></li></ul></div>
+            <div class="col-md-4 mb-4"><h5 class="text-white">Contact</h5><p><i class="fas fa-envelope me-2"></i> pramisha.devkota@uos.ac.uk</p><p><i class="fas fa-university me-2"></i> University of Sunderland</p></div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center"><p class="mb-0">Created by Pramisha Devkota</p><p class="mb-0"> © 2026 Full Stack Development Portfolio</p></div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Console buttons
+document.getElementById('consoleLogBtn')?.addEventListener('click', () => { console.log('Hello from Playground!', new Date().toLocaleString()); alert('Check console (F12)'); });
+document.getElementById('consoleTableBtn')?.addEventListener('click', () => { console.table([{ name: 'HTML', done: true }, { name: 'CSS', done: true }, { name: 'JS', done: false }]); alert('Table logged to console'); });
+document.getElementById('consoleWarnBtn')?.addEventListener('click', () => { console.warn('⚠️ Warning message from playground'); alert('Warning logged'); });
+document.getElementById('consoleErrorBtn')?.addEventListener('click', () => { console.error('❌ Error message'); alert('Error logged'); });
+
+// Array methods
+let sampleArray = [5, 12, 8, 21, 3, 15, 7];
+const arrayResult = document.getElementById('arrayResult');
+function updateArr(arr) { if (arrayResult) arrayResult.textContent = JSON.stringify(arr); }
+document.getElementById('mapDemoBtn')?.addEventListener('click', () => updateArr(sampleArray.map(x => x * 2)));
+document.getElementById('filterDemoBtn')?.addEventListener('click', () => updateArr(sampleArray.filter(x => x > 10)));
+document.getElementById('reduceDemoBtn')?.addEventListener('click', () => { const sum = sampleArray.reduce((a, b) => a + b, 0); if (arrayResult) arrayResult.textContent = `Sum: ${sum}`; });
+document.getElementById('sortDemoBtn')?.addEventListener('click', () => updateArr([...sampleArray].sort((a, b) => a - b)));
+document.getElementById('resetArrayBtn')?.addEventListener('click', () => { sampleArray = [5, 12, 8, 21, 3, 15, 7]; updateArr(sampleArray); });
+
+// Timer
+let timerInterval = null, timerValue = 0;
+const timerDisplay = document.getElementById('timerDisplay');
+function updateTimer() { if (timerDisplay) timerDisplay.textContent = timerValue; }
+document.getElementById('startTimerBtn')?.addEventListener('click', () => { if (timerInterval) clearInterval(timerInterval); timerInterval = setInterval(() => { timerValue++; updateTimer(); }, 1000); });
+document.getElementById('stopTimerBtn')?.addEventListener('click', () => { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } });
+document.getElementById('resetTimerBtn')?.addEventListener('click', () => { timerValue = 0; updateTimer(); });
+
+// DOM Manipulation
+const colorBox = document.getElementById('colorBox');
+let hasBorder = false;
+document.getElementById('changeColorBtn')?.addEventListener('click', () => { const hue = Math.floor(Math.random() * 360); if (colorBox) colorBox.style.background = `hsl(${hue}, 70%, 60%)`; });
+document.getElementById('changeTextBtn')?.addEventListener('click', () => { const texts = ['Hello!', 'JavaScript is fun!', 'DOM Manipulation', 'You clicked me!', 'Learning Full Stack!']; if (colorBox) colorBox.textContent = texts[Math.floor(Math.random() * texts.length)]; });
+document.getElementById('addBorderBtn')?.addEventListener('click', () => { if (colorBox) { hasBorder = !hasBorder; colorBox.style.border = hasBorder ? '4px solid gold' : 'none'; colorBox.style.borderRadius = hasBorder ? '20px' : '12px'; } });
+document.getElementById('resetBoxBtn')?.addEventListener('click', () => { if (colorBox) { colorBox.style.background = '#5a67d8'; colorBox.textContent = 'Click buttons to change me!'; colorBox.style.border = 'none'; colorBox.style.borderRadius = '12px'; hasBorder = false; } });
+
+// Code Editor
+const codeEditor = document.getElementById('codeEditor');
+const runCodeBtn = document.getElementById('runCodeBtn');
+const clearOutputBtn = document.getElementById('clearOutputBtn');
+const codeOutput = document.getElementById('codeOutput');
+function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])); }
+if (runCodeBtn) {
+    runCodeBtn.addEventListener('click', () => {
+        if (codeEditor && codeOutput) {
+            try {
+                const code = codeEditor.value;
+                let output = '';
+                const originalLog = console.log;
+                console.log = (...args) => { output += args.join(' ') + '\n'; originalLog.apply(console, args); };
+                eval(code);
+                console.log = originalLog;
+                if (output) codeOutput.innerHTML = `<pre style="background: #f0f0f0; padding: 10px; border-radius: 5px;">${escapeHtml(output)}</pre>`;
+                else codeOutput.innerHTML = '<div class="alert alert-success">✅ Code executed successfully!</div>';
+            } catch (error) { codeOutput.innerHTML = `<div class="alert alert-danger">❌ Error: ${error.message}</div>`; }
+        }
+    });
+}
+if (clearOutputBtn) clearOutputBtn.addEventListener('click', () => { if (codeOutput) codeOutput.innerHTML = ''; });
+</script>
+</body>
+</html>

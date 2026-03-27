@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Framework | Pramisha Devkota</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Portfolio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                <li class="nav-item"><a class="nav-link active" href="bootstrap.html">Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="playground.html">JS Playground</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="section-card">
+        <h2 class="section-title">Bootstrap Framework</h2>
+        <p class="section-subtitle">Rapid UI development with Bootstrap 5 components, grid system, and utility classes</p>
+        
+        <!-- THEORY SECTION -->
+        <div class="theory-section mb-5">
+            
+            <p><strong>Bootstrap</strong> is a powerful, open-source front-end framework developed by Twitter. It provides pre-built, responsive components, a flexible grid system, and extensive utility classes that dramatically speed up web development.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-th-large me-2"></i>12-Column Grid System</h5>
+                    <p>Bootstrap uses a responsive 12-column grid that automatically adjusts for different screen sizes. Classes like <code>.col-md-4</code> (4 columns on medium screens) and <code>.col-sm-6</code> (6 columns on small screens) make responsive design simple and consistent.</p>
+                    <div class="bg-light p-2 rounded mt-2">
+                        <code>.col-12</code> = Full width on all screens<br>
+                        <code>.col-md-6</code> = Half width on medium screens and above<br>
+                        <code>.col-lg-3</code> = Quarter width on large screens
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-puzzle-piece me-2"></i>Pre-built Components</h5>
+                    <p>Bootstrap includes ready-to-use, accessible components that are responsive out of the box:</p>
+                    <ul>
+                        <li>Navigation bars (navbar)</li>
+                        <li>Cards (card)</li>
+                        <li>Alerts (alert)</li>
+                        <li>Modals (modal)</li>
+                        <li>Buttons & Button Groups</li>
+                        <li>Forms & Input Groups</li>
+                        <li>Progress Bars & Spinners</li>
+                        <li>Dropdowns & Tooltips</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-3 p-3 bg-light rounded">
+                <h5><i class="fas fa-tools me-2"></i>Why Use Bootstrap? Key Benefits:</h5>
+                <div class="row">
+                    <div class="col-md-4"><strong>🚀 Rapid Development</strong><br>No need to write CSS from scratch</div>
+                    <div class="col-md-4"><strong>📱 Responsive by Default</strong><br>Works on all screen sizes</div>
+                    <div class="col-md-4"><strong>🎨 Consistent Design</strong><br>Professional looking components</div>
+                    <div class="col-md-4 mt-2"><strong>⚡ Utility Classes</strong><br><code>.p-3</code>, <code>.text-center</code>, <code>.bg-primary</code></div>
+                    <div class="col-md-4 mt-2"><strong>🔄 JavaScript Components</strong><br>Modals, dropdowns, carousels</div>
+                    <div class="col-md-4 mt-2"><strong>📚 Extensive Docs</strong><br>Well-maintained community support</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PRACTICAL DEMONSTRATIONS -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-credit-card me-2"></i>Card Component</h5>
+                        <p class="card-text">Bootstrap cards are flexible content containers with multiple variants and options. They include headers, footers, images, and various content types.</p>
+                        <button class="btn btn-primary" onclick="alert('Bootstrap card action triggered!')"><i class="fas fa-hand-pointer me-1"></i>Action Button</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="alert alert-success"><i class="fas fa-check-circle me-2"></i><strong>Success!</strong> Bootstrap alert component</div>
+                <div class="alert alert-warning"><i class="fas fa-exclamation-triangle me-2"></i><strong>Warning!</strong> Contextual styling</div>
+                <div class="alert alert-info"><i class="fas fa-info-circle me-2"></i><strong>Information:</strong> Several alert variants</div>
+            </div>
+        </div>
+        
+        <h4><i class="fas fa-th-large me-2"></i>Responsive Grid System (12 Columns)</h4>
+        <div class="grid-demo mb-4">
+            <div class="row g-2">
+                <div class="col-md-4"><div class="bg-primary text-white p-3 rounded text-center">.col-md-4</div></div>
+                <div class="col-md-4"><div class="bg-success text-white p-3 rounded text-center">.col-md-4</div></div>
+                <div class="col-md-4"><div class="bg-info text-white p-3 rounded text-center">.col-md-4</div></div>
+            </div>
+            <div class="row g-2 mt-2">
+                <div class="col-sm-6 col-md-8"><div class="bg-warning text-white p-3 rounded text-center">.col-sm-6 .col-md-8</div></div>
+                <div class="col-sm-6 col-md-4"><div class="bg-danger text-white p-3 rounded text-center">.col-sm-6 .col-md-4</div></div>
+            </div>
+            <div class="row g-2 mt-2">
+                <div class="col-lg-3 col-md-6"><div class="bg-secondary text-white p-3 rounded text-center">.col-lg-3</div></div>
+                <div class="col-lg-3 col-md-6"><div class="bg-secondary text-white p-3 rounded text-center">.col-lg-3</div></div>
+                <div class="col-lg-3 col-md-6"><div class="bg-secondary text-white p-3 rounded text-center">.col-lg-3</div></div>
+                <div class="col-lg-3 col-md-6"><div class="bg-secondary text-white p-3 rounded text-center">.col-lg-3</div></div>
+            </div>
+        </div>
+        
+        <h4><i class="fas fa-tools me-2"></i>Utility Classes Demo</h4>
+        <div class="d-flex gap-2 flex-wrap mb-4">
+            <span class="badge bg-primary p-2">.bg-primary</span>
+            <span class="badge bg-secondary p-2">.bg-secondary</span>
+            <span class="badge bg-success p-2">.bg-success</span>
+            <span class="badge bg-danger p-2">.bg-danger</span>
+            <span class="badge bg-warning p-2">.bg-warning</span>
+            <span class="badge bg-info p-2">.bg-info</span>
+        </div>
+        <div class="d-flex gap-3 flex-wrap mb-4">
+            <div class="p-3 bg-light border rounded">.p-3 (padding)</div>
+            <div class="m-3 bg-light border rounded">.m-3 (margin)</div>
+            <div class="px-5 py-2 bg-light border rounded">.px-5 .py-2</div>
+            <div class="text-center bg-light p-3 border rounded w-100">.text-center</div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-3"><div class="progress"><div class="progress-bar" style="width: 75%">75%</div></div><p class="mt-2"><small>Progress Bar</small></p></div>
+            <div class="col-md-4 mb-3"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div><p><small>Spinner</small></p></div>
+            <div class="col-md-4 mb-3"><div class="btn-group"><button class="btn btn-primary">Left</button><button class="btn btn-primary">Middle</button><button class="btn btn-primary">Right</button></div><p class="mt-2"><small>Button Group</small></p></div>
+        </div>
+        
+        <div class="alert alert-primary mt-3"><strong><i class="fas fa-gem me-2"></i>Bootstrap Benefits:</strong> Fast prototyping, consistent design, responsive by default, extensive documentation, and active community support.</div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination-custom">
+        <a href="css.html" class="page-btn">Prev</a>
+        <a href="index.html" class="page-btn">1</a>
+        <a href="fullstack.html" class="page-btn">2</a>
+        <a href="html.html" class="page-btn">3</a>
+        <a href="css.html" class="page-btn">4</a>
+        <a href="bootstrap.html" class="page-btn active">5</a>
+        <a href="javascript.html" class="page-btn">6</a>
+        <a href="playground.html" class="page-btn">7</a>
+        
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4"><h5 class="text-white">Pramisha Devkota</h5><p>Full Stack Development Portfolio</p></div>
+            <div class="col-md-4 mb-4"><h5 class="text-white">Quick Links</h5><ul class="list-unstyled"><li><a href="fullstack.html">Full Stack Development</a></li><li><a href="html.html">HTML Fundamentals</a></li><li><a href="css.html">CSS Styling</a></li><li><a href="bootstrap.html">Bootstrap Framework</a></li><li><a href="javascript.html">JavaScript Features</a></li></ul></div>
+            <div class="col-md-4 mb-4"><h5 class="text-white">Contact</h5><p><i class="fas fa-envelope me-2"></i> pramisha.devkota@uos.ac.uk</p><p><i class="fas fa-university me-2"></i> University of Sunderland</p></div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center"><p class="mb-0">Created by Pramisha Devkota</p><p class="mb-0">© 2026 Full Stack Development Portfolio</p></div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

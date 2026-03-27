@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Development | Pramisha Devkota</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Portfolio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="fullstack.html">Full Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="playground.html">JS Playground</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="section-card">
+        <h2 class="section-title">What is Full Stack Development?</h2>
+        <p class="section-subtitle">Understanding the complete web development ecosystem - from user interface to database management</p>
+        
+        <!-- THEORY SECTION -->
+        
+            <div class="row">
+                <div class="col-md-12">
+                    <p><strong>Full Stack Development</strong> refers to the comprehensive practice of working with both front-end (client-side) and back-end (server-side) technologies to build complete, functional web applications. A full stack developer possesses skills across the entire application stack, enabling them to handle everything from user interface design to database management and server deployment.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="border-start border-primary border-4 ps-3">
+                                <h5><i class="fas fa-desktop text-primary"></i> Frontend (Client-Side)</h5>
+                                <p>The presentation layer that users directly interact with. Frontend developers focus on creating intuitive, responsive interfaces using HTML5, CSS3, and JavaScript, along with modern frameworks like React, Vue.js, or Angular. Key considerations include user experience (UX), accessibility (WCAG standards), and performance optimization.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border-start border-success border-4 ps-3">
+                                <h5><i class="fas fa-server text-success"></i> Backend (Server-Side)</h5>
+                                <p>The behind-the-scenes logic that powers applications. Backend developers work with server-side languages like Node.js, Python (Django/Flask), PHP (Laravel), Java (Spring Boot), or Ruby on Rails. Responsibilities include API development, authentication systems, business logic implementation, and integration with external services.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="border-start border-info border-4 ps-3">
+                                <h5><i class="fas fa-database text-info"></i> Database Management</h5>
+                                <p>Data persistence and retrieval using relational databases (MySQL, PostgreSQL) for structured data, or NoSQL solutions (MongoDB, Redis) for flexible, scalable storage. Includes data modeling, query optimization, migration strategies, and ensuring data integrity, security, and backup procedures.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3 p-3 bg-light rounded">
+                        <h5><i class="fas fa-code-branch me-2"></i>Key Concepts in Modern Full Stack Development:</h5>
+                        <ul>
+                            <li><strong>RESTful APIs & GraphQL</strong> - Communication protocols between frontend and backend</li>
+                            <li><strong>Authentication & Authorization</strong> - JWT tokens, OAuth2, session management, role-based access</li>
+                            <li><strong>Version Control</strong> - Git workflows, branching strategies, collaborative development</li>
+                            <li><strong>DevOps & Deployment</strong> - CI/CD pipelines, containerization (Docker), cloud platforms (AWS, Vercel, Netlify, Heroku)</li>
+                            <li><strong>Security Best Practices</strong> - Input validation, XSS prevention, SQL injection protection, HTTPS enforcement, environment variables</li>
+                            <li><strong>Testing</strong> - Unit tests, integration tests, end-to-end testing, test-driven development (TDD)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PRACTICAL DEMONSTRATION -->
+        <div class="mt-4 p-4 bg-light rounded-3">
+            <h4><i class="fas fa-code me-2"></i>Practical Demonstration: Frontend-Backend Communication</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <pre style="background: #1a202c; color: #e2e8f0; padding: 1rem; border-radius: 12px;"><code>// Frontend: Making an API Request (JavaScript)
+async function fetchUserData() {
+    try {
+        const response = await fetch('https://jsonplaceholder.typicode.com/users/1');
+        const userData = await response.json();
+        console.log('User:', userData.name);
+        displayUserInfo(userData);
+    } catch (error) {
+        console.error('API Error:', error);
+    }
+}
+
+// DOM Manipulation
+function displayUserInfo(user) {
+    const container = document.getElementById('user-info');
+    container.innerHTML = `
+        <h5>${user.name}</h5>
+        <p><strong>Email:</strong> ${user.email}</p>
+        <p><strong>Company:</strong> ${user.company.name}</p>
+        <p><strong>Website:</strong> ${user.website}</p>
+    `;
+}</code></pre>
+                </div>
+                <div class="col-md-6">
+                    <div class="alert alert-info">
+                        <strong><i class="fas fa-info-circle me-2"></i>Live API Demo:</strong>
+                        <button id="fetchUserBtn" class="btn btn-sm btn-primary mt-2">Fetch Sample User Data</button>
+                        <div id="user-info" class="mt-3 p-3 bg-white rounded"></div>
+                        <p class="mt-2 small text-muted">This demonstrates asynchronous JavaScript (async/await), API integration with fetch(), and dynamic DOM manipulation - core concepts in full stack development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination-custom">
+        <a href="index.html" class="page-btn">Prev</a>
+        <a href="index.html" class="page-btn">1</a>
+        <a href="fullstack.html" class="page-btn active">2</a>
+        <a href="html.html" class="page-btn">3</a>
+        <a href="css.html" class="page-btn">4</a>
+        <a href="bootstrap.html" class="page-btn">5</a>
+        <a href="javascript.html" class="page-btn">6</a>
+        <a href="playground.html" class="page-btn">7</a>
+
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4"><h5 class="text-white">Pramisha Devkota</h5>
+                <p>Full Stack Development Portfolio</p></div>
+            <div class="col-md-4 mb-4"><h5 class="text-white">Quick Links</h5><ul class="list-unstyled"><li><a href="fullstack.html">Full Stack Development</a></li><li><a href="html.html">HTML Fundamentals</a></li><li><a href="css.html">CSS Styling</a></li><li><a href="bootstrap.html">Bootstrap Framework</a></li><li><a href="javascript.html">JavaScript Features</a></li></ul></div>
+            <div class="col-md-4 mb-4"><h5 class="text-white">Contact</h5>
+                <p><i class="fas fa-envelope me-2"></i> pramisha.devkota@uos.ac.uk</p><p><i class="fas fa-university me-2"></i> University of Sunderland</p></div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center"><p class="mb-0">Created by Pramisha Devkota</p>
+            <p class="mb-0">© 2026 Full Stack Development Portfolio</p>
+            
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Fetch User Demo
+const fetchUserBtn = document.getElementById('fetchUserBtn');
+if (fetchUserBtn) {
+    fetchUserBtn.addEventListener('click', async () => {
+        const userInfo = document.getElementById('user-info');
+        if (userInfo) {
+            userInfo.innerHTML = '<em>Loading user data...</em>';
+            try {
+                const response = await fetch('https://jsonplaceholder.typicode.com/users/1');
+                const user = await response.json();
+                userInfo.innerHTML = `<h5>${user.name}</h5><p><strong>Email:</strong> ${user.email}</p><p><strong>Company:</strong> ${user.company.name}</p><p><strong>Website:</strong> ${user.website}</p>`;
+            } catch (error) {
+                userInfo.innerHTML = '<div class="alert alert-danger">Failed to fetch user data.</div>';
+            }
+        }
+    });
+}
+</script>
+</body>
+</html>

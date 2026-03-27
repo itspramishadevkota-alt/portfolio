@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Fundamentals | Pramisha Devkota</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .todo-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: #f7fafc; border-radius: 10px; margin-bottom: 10px; }
+        .todo-item:hover { background: #e2e8f0; }
+        .todo-text { flex: 1; }
+        .todo-check:checked + .todo-text { text-decoration: line-through; opacity: 0.6; }
+        .calculator { background: #1a202c; border-radius: 20px; padding: 20px; max-width: 320px; margin: 0 auto; }
+        .calc-display { background: #2d3748; color: white; font-size: 2rem; padding: 20px; text-align: right; border-radius: 12px; margin-bottom: 20px; min-height: 80px; }
+        .calc-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .calc-btn { padding: 15px; font-size: 1.2rem; border: none; border-radius: 10px; background: #4a5568; color: white; font-weight: 600; cursor: pointer; }
+        .calc-btn:hover { background: #5a67d8; transform: scale(0.98); }
+        .calc-operator { background: #5a67d8; }
+        .calc-equals { background: #48bb78; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Portfolio</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link active" href="javascript.html">JavaScript</a></li>
+                <li class="nav-item"><a class="nav-link" href="playground.html">JS Playground</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="section-card">
+        <h2 class="section-title">JavaScript Fundamentals</h2>
+        <p class="section-subtitle">Interactive applications demonstrating DOM manipulation, event handling, and modern ES6+ features</p>
+        
+        <!-- THEORY SECTION -->
+        <div class="theory-section mb-5">
+            
+            <p><strong>JavaScript</strong> is a high-level, interpreted programming language that enables interactive web pages. It's an essential part of web development, alongside HTML and CSS, and powers dynamic features like form validation, animations, API calls, and real-time updates.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-code me-2"></i>Core JavaScript Concepts</h5>
+                    <ul>
+                        <li><strong>DOM Manipulation</strong> - Dynamically modify HTML/CSS content using <code>document.querySelector()</code>, <code>innerHTML</code>, <code>style</code></li>
+                        <li><strong>Event Handling</strong> - Respond to user interactions (<code>click</code>, <code>submit</code>, <code>keypress</code>, <code>mouseover</code>)</li>
+                        <li><strong>Asynchronous Programming</strong> - Promises, async/await, fetch API for handling network requests</li>
+                        <li><strong>Variables & Data Types</strong> - <code>let</code>, <code>const</code>, arrays, objects, strings, numbers</li>
+                        <li><strong>Functions</strong> - Reusable blocks of code, arrow functions, callbacks</li>
+                        <li><strong>Arrays & Objects</strong> - Powerful methods like <code>map()</code>, <code>filter()</code>, <code>reduce()</code></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-star-of-life me-2"></i>ES6+ Modern Features</h5>
+                    <ul>
+                        <li><strong>Arrow Functions</strong> - <code>() => {}</code> concise syntax with lexical <code>this</code></li>
+                        <li><strong>Template Literals</strong> - String interpolation with backticks: <code>`Hello ${name}`</code></li>
+                        <li><strong>Destructuring</strong> - Extract values from arrays/objects: <code>const { name, age } = user</code></li>
+                        <li><strong>Spread/Rest Operators</strong> - <code>...</code> for arrays/objects: <code>const newArr = [...oldArr, newItem]</code></li>
+                        <li><strong>Async/Await</strong> - Clean asynchronous code: <code>async function fetchData() { await fetch(...) }</code></li>
+                        <li><strong>let/const</strong> - Block-scoped variables replacing <code>var</code></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-3 p-3 bg-light rounded">
+                <h5><i class="fas fa-play-circle me-2"></i>Practical Demonstrations Below:</h5>
+                <ul>
+                    <li><strong>To-Do List</strong> - Shows DOM manipulation, event handling, array methods, and state management</li>
+                    <li><strong>Calculator</strong> - Demonstrates eval(), event listeners, and real-time calculation</li>
+                    <li><strong>Date/Time & Location</strong> - Shows Date object and Geolocation API integration</li>
+                    <li><strong>Random Quote</strong> - Demonstrates API fetching, async/await, and random selection</li>
+                </ul>
+                <p class="mt-2"><small>All examples are built with vanilla JavaScript - no external libraries!</small></p>
+            </div>
+        </div>
+        
+        <!-- PRACTICAL DEMONSTRATIONS -->
+        <div class="row mb-4">
+            <div class="col-lg-6 mb-4">
+                <h4><i class="fas fa-list-check me-2"></i>Interactive To-Do List</h4>
+                <div class="input-group mb-3">
+                    <input type="text" id="todoInput" class="form-control" placeholder="Add a new task...">
+                    <button class="btn btn-primary" id="addTodoBtn"><i class="fas fa-plus me-1"></i>Add</button>
+                </div>
+                <div id="todoList"></div>
+                <div class="mt-3 d-flex justify-content-between align-items-center">
+                    <span id="taskCounter">0 of 0 tasks completed</span>
+                    <button id="clearCompletedBtn" class="btn btn-sm btn-outline-danger">Clear Completed</button>
+                </div>
+                <div class="mt-2">
+                    <button id="sampleTasksBtn" class="btn btn-sm btn-secondary"><i class="fas fa-tasks me-1"></i>Load Sample Tasks</button>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <h4><i class="fas fa-calculator me-2"></i>Interactive Calculator</h4>
+                <div class="calculator">
+                    <div class="calc-display" id="calcDisplay">0</div>
+                    <div class="calc-buttons">
+                        <button class="calc-btn" data-value="7">7</button><button class="calc-btn" data-value="8">8</button><button class="calc-btn" data-value="9">9</button><button class="calc-btn calc-operator" data-value="/">÷</button>
+                        <button class="calc-btn" data-value="4">4</button><button class="calc-btn" data-value="5">5</button><button class="calc-btn" data-value="6">6</button><button class="calc-btn calc-operator" data-value="*">×</button>
+                        <button class="calc-btn" data-value="1">1</button><button class="calc-btn" data-value="2">2</button><button class="calc-btn" data-value="3">3</button><button class="calc-btn calc-operator" data-value="-">-</button>
+                        <button class="calc-btn" data-value="0">0</button><button class="calc-btn" data-value=".">.</button><button class="calc-btn" data-value="C">C</button><button class="calc-btn calc-equals" data-value="=">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-6 mb-4">
+                <h4><i class="fas fa-clock me-2"></i>Date/Time & Location</h4>
+                <button id="showDateTimeBtn" class="btn btn-info mb-2"><i class="fas fa-calendar me-1"></i>Show Current Date/Time</button>
+                <button id="showLocationBtn" class="btn btn-secondary mb-2"><i class="fas fa-location-dot me-1"></i>Get My Location</button>
+                <div class="alert alert-light border" id="outputDisplay">Click a button to see output...</div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <h4><i class="fas fa-quote-right me-2"></i>Random Quote Generator</h4>
+                <div class="bg-light p-3 rounded mb-2" id="quoteDisplay" style="min-height: 80px;">Click the button for inspiration!</div>
+                <button id="newQuoteBtn" class="btn btn-success"><i class="fas fa-random me-1"></i>Next Quote</button>
+                <button id="apiQuoteBtn" class="btn btn-info ms-2"><i class="fas fa-cloud me-1"></i>Get API Quote</button>
+            </div>
+        </div>
+        
+        <div class="alert alert-primary mt-3"><strong><i class="fas fa-gem me-2"></i>JavaScript Powers the Web:</strong> All interactive elements on this page (To-Do List, Calculator, Date/Time, Quotes) are built with vanilla JavaScript!</div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination-custom">
+        <a href="bootstrap.html" class="page-btn">Prev</a>
+        <a href="index.html" class="page-btn">1</a>
+        <a href="fullstack.html" class="page-btn">2</a>
+        <a href="html.html" class="page-btn">3</a>
+        <a href="css.html" class="page-btn">4</a>
+        <a href="bootstrap.html" class="page-btn">5</a>
+        <a href="javascript.html" class="page-btn active">6</a>
+        <a href="playground.html" class="page-btn">7</a>
+        
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4"><h5 class="text-white">Pramisha Devkota</h5><p>Full Stack Development Portfolio</p></div>
+            <div class="col-md-4 mb-4"><h5 class="text-white">Quick Links</h5><ul class="list-unstyled"><li><a href="fullstack.html">Full Stack Development</a></li><li><a href="html.html">HTML Fundamentals</a></li><li><a href="css.html">CSS Styling</a></li><li><a href="bootstrap.html">Bootstrap Framework</a></li><li><a href="javascript.html">JavaScript Features</a></li></ul></div>
+            <div class="col-md-4 mb-4"><h5 class="text-white">Contact</h5><p><i class="fas fa-envelope me-2"></i> pramisha.devkota@uos.ac.uk</p><p><i class="fas fa-university me-2"></i> University of Sunderland</p></div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center"><p class="mb-0">Created by Pramisha Devkota</p><p class="mb-0">© 2026 Full Stack Development Portfolio</p></div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// To-Do List
+let todos = [];
+const todoListEl = document.getElementById('todoList');
+const todoInput = document.getElementById('todoInput');
+const addBtn = document.getElementById('addTodoBtn');
+const taskCounter = document.getElementById('taskCounter');
+const clearCompletedBtn = document.getElementById('clearCompletedBtn');
+const sampleTasksBtn = document.getElementById('sampleTasksBtn');
+
+function renderTodos() {
+    if (!todoListEl) return;
+    todoListEl.innerHTML = '';
+    let completedCount = 0;
+    todos.forEach((todo, index) => {
+        if (todo.completed) completedCount++;
+        const todoDiv = document.createElement('div');
+        todoDiv.className = 'todo-item';
+        todoDiv.innerHTML = `<input type="checkbox" class="todo-check" ${todo.completed ? 'checked' : ''} data-index="${index}"><span class="todo-text" style="${todo.completed ? 'text-decoration: line-through; opacity: 0.6;' : ''}">${todo.text}</span><button class="btn btn-sm btn-danger todo-delete" data-index="${index}"><i class="fas fa-trash"></i></button>`;
+        todoListEl.appendChild(todoDiv);
+    });
+    if (taskCounter) taskCounter.textContent = `${completedCount} of ${todos.length} tasks completed`;
+}
+
+function addTodo() {
+    const text = todoInput?.value.trim();
+    if (text) { todos.push({ text, completed: false }); todoInput.value = ''; renderTodos(); }
+}
+function loadSampleTasks() { todos = [{ text: 'Complete HTML section', completed: false }, { text: 'Style with CSS', completed: false }, { text: 'Add Bootstrap components', completed: false }, { text: 'Implement JavaScript features', completed: false }, { text: 'Test responsive design', completed: false }, { text: 'Submit assignment', completed: false }]; renderTodos(); }
+
+if (todoListEl) {
+    todoListEl.addEventListener('click', (e) => {
+        const target = e.target;
+        if (target.classList.contains('todo-check')) { const index = target.getAttribute('data-index'); if (index !== null) { todos[index].completed = target.checked; renderTodos(); } }
+        else if (target.classList.contains('todo-delete')) { const index = target.getAttribute('data-index'); if (index !== null) { todos.splice(index, 1); renderTodos(); } }
+    });
+    if (addBtn) addBtn.addEventListener('click', addTodo);
+    if (todoInput) todoInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') addTodo(); });
+    if (clearCompletedBtn) clearCompletedBtn.addEventListener('click', () => { todos = todos.filter(todo => !todo.completed); renderTodos(); });
+    if (sampleTasksBtn) sampleTasksBtn.addEventListener('click', loadSampleTasks);
+    loadSampleTasks();
+}
+
+// Calculator
+const calcDisplay = document.getElementById('calcDisplay');
+let currentExpression = '';
+document.querySelectorAll('.calc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const value = btn.getAttribute('data-value');
+        if (value === 'C') { currentExpression = ''; if (calcDisplay) calcDisplay.textContent = '0'; }
+        else if (value === '=') { try { let expr = currentExpression.replace(/×/g, '*').replace(/÷/g, '/'); let result = eval(expr); if (calcDisplay) calcDisplay.textContent = result; currentExpression = result.toString(); } catch { if (calcDisplay) calcDisplay.textContent = 'Error'; currentExpression = ''; } }
+        else { if (currentExpression === '0' && value !== '.') currentExpression = ''; currentExpression += value; if (calcDisplay) calcDisplay.textContent = currentExpression; }
+    });
+});
+
+// Date/Time & Location
+const outputDisplay = document.getElementById('outputDisplay');
+document.getElementById('showDateTimeBtn')?.addEventListener('click', () => { const now = new Date(); if (outputDisplay) outputDisplay.innerHTML = `<strong>📅 Current Date & Time:</strong><br>${now.toLocaleDateString()} ${now.toLocaleTimeString()}`; });
+document.getElementById('showLocationBtn')?.addEventListener('click', () => { if (navigator.geolocation) { if (outputDisplay) outputDisplay.innerHTML = '<em>📍 Fetching location...</em>'; navigator.geolocation.getCurrentPosition((pos) => { if (outputDisplay) outputDisplay.innerHTML = `<strong>📍 Your Location:</strong><br>Latitude: ${pos.coords.latitude.toFixed(4)}<br>Longitude: ${pos.coords.longitude.toFixed(4)}`; }, () => { if (outputDisplay) outputDisplay.innerHTML = '<strong>⚠️ Location access denied.</strong>'; }); } else { if (outputDisplay) outputDisplay.innerHTML = '<strong>❌ Geolocation not supported.</strong>'; } });
+
+// Random Quote
+const quotes = ["The best way to predict the future is to create it. - Peter Drucker", "Code is like humor. When you have to explain it, it's bad. - Cory House", "First, solve the problem. Then, write the code. - John Johnson", "Simplicity is the soul of efficiency. - Austin Freeman", "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. - Martin Fowler"];
+const quoteDisplay = document.getElementById('quoteDisplay');
+document.getElementById('newQuoteBtn')?.addEventListener('click', () => { if (quoteDisplay) { const randomIndex = Math.floor(Math.random() * quotes.length); quoteDisplay.innerHTML = `<i class="fas fa-quote-left me-2"></i> ${quotes[randomIndex]}`; } });
+document.getElementById('apiQuoteBtn')?.addEventListener('click', async () => { if (quoteDisplay) { quoteDisplay.innerHTML = '<em>Fetching quote...</em>'; try { const response = await fetch('https://api.adviceslip.com/advice'); const data = await response.json(); quoteDisplay.innerHTML = `<i class="fas fa-quote-left me-2"></i> 💡 ${data.slip.advice}`; } catch { quoteDisplay.innerHTML = '<i class="fas fa-quote-left me-2"></i> Using local quote.'; const randomIndex = Math.floor(Math.random() * quotes.length); quoteDisplay.innerHTML = `<i class="fas fa-quote-left me-2"></i> ${quotes[randomIndex]}`; } } });
+if (document.getElementById('newQuoteBtn')) document.getElementById('newQuoteBtn').click();
+</script>
+</body>
+</html>
